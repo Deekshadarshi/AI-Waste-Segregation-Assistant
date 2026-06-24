@@ -27,12 +27,19 @@ Improper waste segregation leads to environmental pollution and reduced recyclin
 - SDG 12: Responsible Consumption and Production
 - SDG 13: Climate Action
 
-## How to Run
+
+##Windows PowerShell:
+
+$env:GEMINI_API_KEY="YOUR_API_KEY"
+streamlit run app.py
+
+Alternatively, add your Gemini API key as an environment variable before running the application.
+
+##How to Run
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
-
 
 
 

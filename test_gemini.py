@@ -14,6 +14,12 @@ class GeminiHelperTests(unittest.TestCase):
         self.assertIn("Wet Waste", result)
         self.assertIn("composting", result.lower())
 
+    def test_create_client_returns_none_when_gemini_imports_fail(self):
+        with patch("gemini_helper._import_gemini_client", side_effect=ImportError("missing package")):
+            client = gemini_helper._create_client("test-key")
+
+        self.assertIsNone(client)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,9 +1,42 @@
 import os
 
-from google import genai
+
+def _import_gemini_client():
+    try:
+        from google import genai
+    except ImportError:
+        try:
+            import google.generativeai as genai
+        except ImportError:
+            return None
+    return genai
+
+
+def _create_client(api_key):
+    if not api_key:
+        return None
+
+    try:
+        genai_module = _import_gemini_client()
+    except Exception:
+        return None
+
+    if genai_module is None:
+        return None
+
+    try:
+        if hasattr(genai_module, "Client"):
+            return genai_module.Client(api_key=api_key)
+        if hasattr(genai_module, "GenerativeModel"):
+            return genai_module
+    except Exception:
+        return None
+
+    return None
+
 
 API_KEY = os.getenv("GEMINI_API_KEY")
-client = genai.Client(api_key=API_KEY) if API_KEY else None
+client = _create_client(API_KEY)
 
 
 def _fallback_response(item):
@@ -66,10 +99,14 @@ def classify_unknown_item(item):
         Recommendation
         """
 
-        response = client.models.generate_content(
-            model="gemini-2.0-flash",
-            contents=prompt
-        )
+        if hasattr(client, "models") and hasattr(client.models, "generate_content"):
+            response = client.models.generate_content(
+                model="gemini-2.0-flash",
+                contents=prompt
+            )
+        else:
+            model = client.GenerativeModel("gemini-2.0-flash")
+            response = model.generate_content(prompt)
 
         result_text = getattr(response, "text", None)
         if result_text:

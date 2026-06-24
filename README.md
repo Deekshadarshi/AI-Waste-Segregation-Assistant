@@ -32,7 +32,17 @@ Improper waste segregation leads to environmental pollution and reduced recyclin
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
-Author
 
-Deeksha Darshi
-B.Tech CSE (AI & ML)
+
+
+
+
+
+
+
+
+
+
+
+
+
